@@ -1,0 +1,78 @@
+.privacy-page {
+  padding: 32rpx;
+  padding-bottom: 160rpx;
+}
+
+.privacy-header {
+  text-align: center;
+  margin-bottom: 40rpx;
+}
+
+.privacy-title {
+  display: block;
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #1A1A2E;
+  margin-bottom: 8rpx;
+}
+
+.privacy-update {
+  font-size: 24rpx;
+  color: #A8ABB3;
+}
+
+.section {
+  margin-bottom: 32rpx;
+}
+
+.section-title {
+  display: block;
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1A1A2E;
+  margin-bottom: 16rpx;
+}
+
+.section-body {
+  display: block;
+  font-size: 26rpx;
+  color: #555;
+  line-height: 1.8;
+  margin-bottom: 8rpx;
+}
+
+.privacy-footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  gap: 24rpx;
+  padding: 24rpx 32rpx;
+  padding-bottom: calc(24rpx + env(safe-area-inset-bottom));
+  background: #fff;
+  box-shadow: 0 -2rpx 12rpx rgba(0,0,0,0.06);
+}
+
+.btn-disagree {
+  flex: 1;
+  height: 88rpx;
+  line-height: 88rpx;
+  text-align: center;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  color: #888;
+  background: #F5F6FA;
+}
+
+.btn-agree {
+  flex: 1;
+  height: 88rpx;
+  line-height: 88rpx;
+  text-align: center;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(135deg, #00C9A7, #00A3FF);
+}

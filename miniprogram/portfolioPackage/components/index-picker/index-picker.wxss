@@ -1,0 +1,112 @@
+/* 遮罩 */
+.ip-mask {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 200;
+}
+
+/* 底部面板 */
+.ip-panel {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  background: #FFFFFF;
+  border-radius: 32rpx 32rpx 0 0;
+  padding: 32rpx 28rpx calc(32rpx + env(safe-area-inset-bottom));
+  z-index: 201;
+  max-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  transform: translateY(100%);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.ip-panel.ip-show {
+  transform: translateY(0);
+}
+
+.ip-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.ip-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #1A1A2E;
+}
+
+.ip-clear {
+  font-size: 28rpx;
+  color: #FF4D4F;
+  font-weight: 600;
+}
+
+.ip-done {
+  font-size: 28rpx;
+  color: #00C9A7;
+  font-weight: 600;
+}
+
+/* 已选标签区 */
+.ip-selected-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  margin-bottom: 20rpx;
+}
+
+.ip-tag {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  background: rgba(0, 201, 167, 0.1);
+  color: #00C9A7;
+  font-size: 24rpx;
+  font-weight: 600;
+  padding: 8rpx 16rpx;
+  border-radius: 20rpx;
+}
+
+.ip-tag-remove {
+  font-size: 22rpx;
+  color: #A8ABB3;
+  padding: 4rpx;
+}
+
+.ip-list {
+  overflow-y: auto;
+  flex: 1;
+}
+
+.ip-item {
+  display: flex;
+  align-items: center;
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid #F5F6FA;
+}
+
+.ip-name {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1A1A2E;
+  flex: 1;
+}
+
+.ip-code {
+  font-size: 22rpx;
+  color: #A8ABB3;
+  margin-right: 16rpx;
+}
+
+.ip-check {
+  font-size: 28rpx;
+  color: #00C9A7;
+  font-weight: 700;
+}
+
+.ip-item.ip-selected .ip-name {
+  color: #00C9A7;
+}

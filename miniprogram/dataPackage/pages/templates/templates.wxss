@@ -1,0 +1,5 @@
+.page-container { padding: 40rpx; }
+.placeholder-card { text-align: center; padding: 80rpx 40rpx; background: #fff; border-radius: 20rpx; }
+.placeholder-icon { font-size: 80rpx; margin-bottom: 20rpx; }
+.placeholder-title { font-size: 34rpx; font-weight: 600; color: #333; margin-bottom: 12rpx; }
+.placeholder-desc { font-size: 26rpx; color: #999; }

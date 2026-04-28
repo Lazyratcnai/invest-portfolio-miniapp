@@ -1,0 +1,101 @@
+.transaction-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24rpx 28rpx;
+  border-bottom: 1rpx solid #F0F1F3;
+}
+
+.transaction-item:last-child {
+  border-bottom: none;
+}
+
+.txn-left {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.txn-icon {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24rpx;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.icon-up { background: rgba(255,107,107,0.12); color: #FF6B6B; }
+.icon-down { background: rgba(94,234,158,0.12); color: #5EEA9E; }
+.icon-neutral { background: rgba(0,163,255,0.12); color: #00A3FF; }
+
+.txn-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.txn-type {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1A1A2E;
+}
+
+.txn-nav {
+  font-size: 22rpx;
+  color: #A8ABB3;
+  margin-left: 8rpx;
+}
+
+.txn-note {
+  font-size: 24rpx;
+  color: #888;
+}
+
+.txn-date {
+  font-size: 20rpx;
+  color: #C0C2C8;
+}
+
+.txn-right {
+  text-align: right;
+}
+
+.txn-amount {
+  font-size: 28rpx;
+  font-weight: 700;
+}
+
+.amount-up { color: #FF6B6B; }
+.amount-down { color: #5EEA9E; }
+.amount-neutral { color: #00A3FF; }
+
+.txn-shares {
+  font-size: 20rpx;
+  color: #A8ABB3;
+  margin-top: 2rpx;
+}
+
+.txn-delete-icon {
+  font-size: 22rpx;
+  color: #C0C2C8;
+  margin-top: 6rpx;
+  padding: 12rpx 16rpx;
+  text-align: right;
+  /* 扩大点击区域 */
+  min-width: 60rpx;
+  min-height: 60rpx;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.txn-delete-icon:active,
+.txn-delete-hover {
+  color: #FF4D4F !important;
+  background: rgba(255,77,79,0.08);
+  border-radius: 8rpx;
+}

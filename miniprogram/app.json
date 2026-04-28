@@ -1,0 +1,82 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/portfolio/portfolio",
+    "pages/profile/profile",
+    "pages/privacy/privacy"
+  ],
+  "subpackages": [
+    {
+      "root": "portfolioPackage",
+      "name": "portfolio",
+      "pages": [
+        "pages/detail/detail",
+        "pages/create/create",
+        "pages/trade/trade",
+        "pages/holding/holding",
+        "pages/holdingList/holdingList",
+        "pages/analysis/analysis"
+      ]
+    },
+    {
+      "root": "dataPackage",
+      "name": "data",
+      "pages": [
+        "pages/import/import",
+        "pages/export/export"
+      ]
+    }
+  ],
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#00C9A7",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "assets/icons/tab-home.png",
+        "selectedIconPath": "assets/icons/tab-home-active.png"
+      },
+      {
+        "pagePath": "pages/portfolio/portfolio",
+        "text": "组合",
+        "iconPath": "assets/icons/tab-portfolio.png",
+        "selectedIconPath": "assets/icons/tab-portfolio-active.png"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的",
+        "iconPath": "assets/icons/tab-profile.png",
+        "selectedIconPath": "assets/icons/tab-profile-active.png"
+      }
+    ]
+  },
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#0D1B2A",
+    "navigationBarTitleText": "投资管家",
+    "navigationBarTextStyle": "white"
+  },
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents",
+  "usingComponents": {
+    "empty-state": "/components/empty-state/empty-state",
+    "transaction-item": "/components/transaction-item/transaction-item",
+    "loading": "/components/loading/loading"
+  },
+  "preloadRule": {
+    "pages/index/index": {
+      "network": "all",
+      "packages": ["portfolio"]
+    },
+    "pages/portfolio/portfolio": {
+      "network": "all",
+      "packages": ["portfolio"]
+    }
+  },
+  "permission": {},
+  "requiredPrivateInfos": [],
+  "__usePrivacyCheck__": true
+}

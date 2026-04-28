@@ -1,0 +1,269 @@
+page {
+  background: #F7F8FA;
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif;
+}
+
+.hero-section {
+  background: linear-gradient(165deg, #0D1B2A 0%, #1B3A5C 50%, #1B5B8A 100%);
+  padding: 80rpx 32rpx 40rpx;
+}
+
+.hero-header {
+  display: flex;
+  align-items: center;
+}
+
+.back-btn {
+  font-size: 52rpx;
+  color: rgba(255,255,255,0.8);
+  font-weight: 300;
+  margin-right: 16rpx;
+  line-height: 1;
+}
+
+.page-title {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.form-section {
+  padding: 32rpx 28rpx 40rpx;
+}
+
+.form-row {
+  background: #FFFFFF;
+  border-radius: 20rpx;
+  padding: 28rpx;
+  margin-bottom: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 4rpx 20rpx rgba(0,0,0,0.04);
+}
+
+.form-label {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1A1A2E;
+}
+
+.form-value {
+  font-size: 28rpx;
+  color: #1A1A2E;
+}
+
+/* 添加按钮 */
+.add-stock-btn {
+  background: linear-gradient(135deg, #00C9A7, #00A3FF);
+  color: #FFFFFF;
+  border-radius: 20rpx;
+  padding: 28rpx;
+  text-align: center;
+  font-size: 30rpx;
+  font-weight: 700;
+  margin-bottom: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8rpx;
+}
+
+.add-icon {
+  font-size: 36rpx;
+  font-weight: 300;
+}
+
+/* 股票列表 */
+.stock-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+  margin-bottom: 20rpx;
+}
+
+.stock-item {
+  background: #FFFFFF;
+  border-radius: 20rpx;
+  padding: 24rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0,0,0,0.04);
+}
+
+.stock-header {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-bottom: 16rpx;
+}
+
+.stock-name {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #1A1A2E;
+}
+
+.stock-code {
+  font-size: 22rpx;
+  color: #A8ABB3;
+  flex: 1;
+}
+
+.stock-remove {
+  font-size: 24rpx;
+  color: #FF6B6B;
+}
+
+.stock-inputs {
+  display: flex;
+  gap: 20rpx;
+  margin-bottom: 12rpx;
+}
+
+.input-group {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  background: #F7F8FA;
+  border-radius: 12rpx;
+  padding: 16rpx;
+}
+
+.input-label {
+  font-size: 22rpx;
+  color: #A8ABB3;
+  white-space: nowrap;
+}
+
+.input-field {
+  flex: 1;
+  font-size: 28rpx;
+  color: #1A1A2E;
+  text-align: right;
+  min-width: 80rpx;
+}
+
+.stock-summary {
+  display: flex;
+  justify-content: space-between;
+  font-size: 24rpx;
+  color: #A8ABB3;
+}
+
+.stock-weight {
+  color: #00C9A7;
+  font-weight: 600;
+}
+
+/* 总市值 */
+.total-bar {
+  background: linear-gradient(135deg, #0D1B2A, #1B5B8A);
+  border-radius: 20rpx;
+  padding: 28rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.total-label {
+  font-size: 26rpx;
+  color: rgba(255,255,255,0.7);
+}
+
+.total-value {
+  font-size: 40rpx;
+  font-weight: 800;
+  color: #FFFFFF;
+}
+
+/* 提交 */
+.submit-btn {
+  background: linear-gradient(135deg, #00C9A7, #00A3FF);
+  color: #FFFFFF;
+  text-align: center;
+  padding: 28rpx 0;
+  border-radius: 20rpx;
+  font-size: 32rpx;
+  font-weight: 700;
+}
+
+/* 搜索弹窗 */
+.picker-mask {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 200;
+}
+
+.picker-panel {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  background: #FFFFFF;
+  border-radius: 32rpx 32rpx 0 0;
+  padding: 32rpx 28rpx calc(32rpx + env(safe-area-inset-bottom));
+  z-index: 201;
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.picker-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.picker-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #1A1A2E;
+}
+
+.picker-done {
+  font-size: 28rpx;
+  color: #00C9A7;
+  font-weight: 600;
+}
+
+.search-box {
+  background: #F7F8FA;
+  border-radius: 16rpx;
+  padding: 16rpx 20rpx;
+  margin-bottom: 16rpx;
+}
+
+.search-input {
+  font-size: 28rpx;
+  color: #1A1A2E;
+}
+
+.picker-section-title {
+  font-size: 24rpx;
+  color: #A8ABB3;
+  font-weight: 600;
+  margin: 16rpx 0 8rpx;
+}
+
+.stock-result-list {
+  overflow-y: auto;
+  flex: 1;
+}
+
+.result-item {
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #F5F6FA;
+}
+
+.result-name {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1A1A2E;
+  margin-bottom: 4rpx;
+}
+
+.result-code {
+  font-size: 22rpx;
+  color: #A8ABB3;
+}

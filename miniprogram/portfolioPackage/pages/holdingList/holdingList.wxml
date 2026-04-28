@@ -1,0 +1,36 @@
+<view class="page">
+  <view class="hero-section">
+    <view class="hero-header">
+      <view class="back-btn" bindtap="goBack">‹</view>
+      <view class="page-title">持仓快照</view>
+    </view>
+  </view>
+
+  <view class="content">
+    <view class="snapshot-list" wx:if="{{ snapshots.length > 0 }}">
+      <view class="snapshot-card" wx:for="{{ snapshots }}" wx:key="_id" bindtap="goToDetail" data-id="{{ item._id }}">
+        <view class="card-header">
+          <text class="card-date">{{ item.date }}</text>
+          <text class="card-count">{{ item.itemCount }}只标的</text>
+        </view>
+        <view class="card-value">¥{{ item.totalMarketValue ? item.totalMarketValue.toFixed(0) : '0' }}</view>
+        <view class="card-items" wx:if="{{ item.items && item.items.length > 0 }}">
+          <text class="item-tag" wx:for="{{ item.items }}" wx:for-item="stock" wx:key="stockCode">{{ stock.stockName }}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="empty-state" wx:if="{{ loaded && snapshots.length === 0 }}">
+      <view class="empty-circle">
+        <text class="empty-icon">📸</text>
+      </view>
+      <text class="empty-title">还没有持仓快照</text>
+      <text class="empty-desc">拍照记录你的持仓明细</text>
+      <view class="btn-primary" bindtap="goToCreate">拍照持仓</view>
+    </view>
+  </view>
+
+  <view class="bottom-bar" wx:if="{{ snapshots.length > 0 }}">
+    <view class="bar-btn" bindtap="goToCreate">+ 拍照持仓</view>
+  </view>
+</view>

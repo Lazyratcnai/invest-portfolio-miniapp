@@ -1,0 +1,134 @@
+<view class="page">
+  <!-- 顶部深色区 -->
+  <view class="hero-section">
+    <view class="hero-header">
+      <view class="back-btn" bindtap="goBack">‹</view>
+      <view class="page-title">收益分析</view>
+    </view>
+
+    <!-- 核心指标 -->
+    <view class="hero-metrics">
+      <view class="hero-metric">
+        <view class="hero-label">总收益</view>
+        <view class="hero-value {{ portfolio.totalReturn >= 0 ? 'up' : 'down' }}">{{ displayTotalReturn }}</view>
+      </view>
+      <view class="hero-divider"></view>
+      <view class="hero-metric">
+        <view class="hero-label">累计收益率</view>
+        <view class="hero-value {{ portfolio.cumulativeReturn >= 0 ? 'up' : 'down' }}">{{ displayCumulativeReturn }}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 内容区 -->
+  <view class="content-section" wx:if="{{ !loading }}">
+
+    <!-- 指标卡片 -->
+    <view class="metric-grid">
+      <metric-card
+        label="年化收益率"
+        value="{{ displayAnnualizedReturn }}"
+        type="{{ portfolio.annualizedReturn >= 0 ? 'up' : 'down' }}"
+      />
+      <metric-card
+        label="最大回撤"
+        value="{{ displayMaxDrawdown }}"
+        type="down"
+        subtitle="峰到谷最大跌幅"
+      />
+      <metric-card
+        label="夏普比率"
+        value="{{ displaySharpe }}"
+        type="{{ displaySharpe !== '—' && displaySharpe >= 0 ? 'up' : 'down' }}"
+        subtitle="风险调整后收益"
+      />
+    </view>
+
+    <!-- 收益走势图（含指数对比叠加） -->
+    <view class="section-header">
+      <text class="section-title">收益走势</text>
+      <view class="section-action" bindtap="openIndexPicker">
+        <text>{{ displaySelectedIndices || '叠加指数' }}</text>
+        <text class="action-arrow">›</text>
+      </view>
+    </view>
+    <view class="chart-card">
+      <view class="time-range-bar">
+        <view class="range-item {{ timeRange === '1m' ? 'active' : '' }}" bindtap="switchTimeRange" data-range="1m">近1月</view>
+        <view class="range-item {{ timeRange === '3m' ? 'active' : '' }}" bindtap="switchTimeRange" data-range="3m">近3月</view>
+        <view class="range-item {{ timeRange === '1y' ? 'active' : '' }}" bindtap="switchTimeRange" data-range="1y">近1年</view>
+        <view class="range-item {{ timeRange === 'all' ? 'active' : '' }}" bindtap="switchTimeRange" data-range="all">全部</view>
+      </view>
+      <nav-line
+        data="{{ returnChartData }}"
+        timeRange="{{ timeRange }}"
+        emptyText="{{ firstTransactionDate ? '该时段暂无数据' : '记入第一笔后查看走势' }}"
+        compareLines="{{ compareLines }}"
+      />
+      <!-- 对比加载态 -->
+      <view class="compare-loading" wx:if="{{ indexLoading }}">
+        <text>加载指数数据...</text>
+      </view>
+    </view>
+
+    <!-- 对比摘要（选中指数后展示） -->
+    <view class="compare-summary-card" wx:if="{{ compareSummary.length > 0 }}">
+      <view class="compare-summary-item" wx:for="{{ compareSummary }}" wx:key="name">
+        <view class="compare-dot" style="background: {{ item.color }}"></view>
+        <text class="compare-name">{{ item.name }}</text>
+        <text class="compare-pct {{ item.return_pct >= 0 ? 'up' : 'down' }}">{{ item.return_display }}</text>
+      </view>
+    </view>
+
+    <!-- 区间收益 -->
+    <view class="section-header section-mt">
+      <text class="section-title">区间收益</text>
+    </view>
+    <view class="period-card">
+      <view class="period-tabs">
+        <view class="period-tab {{ activePeriodTab === 'month' ? 'active' : '' }}" bindtap="switchPeriodTab" data-tab="month">月度</view>
+        <view class="period-tab {{ activePeriodTab === 'quarter' ? 'active' : '' }}" bindtap="switchPeriodTab" data-tab="quarter">季度</view>
+      </view>
+
+      <view class="period-table" wx:if="{{ periodReturns.length > 0 }}">
+        <view class="period-row header">
+          <text class="period-cell">区间</text>
+          <text class="period-cell right">收益率</text>
+        </view>
+        <view class="period-row" wx:for="{{ periodReturns }}" wx:key="period">
+          <text class="period-cell">{{ item.period }}</text>
+          <text class="period-cell right {{ item.returnPct >= 0 ? 'up' : 'down' }}">
+            {{ item.returnPct >= 0 ? '+' : '' }}{{ item.returnPct }}%
+          </text>
+        </view>
+      </view>
+
+      <view class="period-empty" wx:if="{{ periodReturns.length === 0 }}">
+        <text>数据不足，至少需要2笔流水</text>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty-section" wx:if="{{ navHistory.length === 0 && !loading }}">
+      <view class="empty-icon">📊</view>
+      <view class="empty-title">暂无分析数据</view>
+      <view class="empty-desc">记入至少2笔流水后可查看收益分析</view>
+    </view>
+
+  </view>
+
+  <!-- 加载态 -->
+  <view class="loading-section" wx:if="{{ loading }}">
+    <loading></loading>
+  </view>
+
+  <!-- 指数选择弹窗 -->
+  <index-picker
+    visible="{{ showIndexPicker }}"
+    list="{{ indexList }}"
+    selected="{{ selectedIndices }}"
+    maxSelect="{{ 3 }}"
+    bind:confirm="onIndexPickerConfirm"
+    bind:cancel="onIndexPickerCancel"
+  />
+</view>

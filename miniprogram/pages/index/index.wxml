@@ -1,0 +1,126 @@
+<view class="page">
+  <!-- 骨架屏（加载中） -->
+  <view class="hero-section" wx:if="{{ !loaded }}">
+    <view class="hero-header">
+      <view class="skeleton skeleton-text" style="width: 160rpx; height: 42rpx;"></view>
+      <view class="skeleton skeleton-text" style="width: 120rpx; height: 26rpx; margin-top: 8rpx;"></view>
+    </view>
+    <view class="assets-card">
+      <view class="skeleton skeleton-text" style="width: 140rpx; height: 24rpx; margin-bottom: 10rpx;"></view>
+      <view class="skeleton skeleton-text" style="width: 280rpx; height: 56rpx; margin-bottom: 20rpx;"></view>
+      <view style="display: flex; gap: 16rpx;">
+        <view class="skeleton skeleton-badge" style="width: 140rpx; height: 36rpx;"></view>
+        <view class="skeleton skeleton-badge" style="width: 140rpx; height: 36rpx;"></view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 顶部深色区（已加载） -->
+  <view class="hero-section" wx:if="{{ loaded }}">
+    <view class="hero-header">
+      <view class="greeting">{{ greeting }}</view>
+      <view class="subtitle">投资管家</view>
+    </view>
+
+    <view class="assets-card">
+      <view class="assets-top">
+        <view class="assets-label">我的总资产</view>
+        <view class="assets-value">{{ displayTotalAssets }}</view>
+      </view>
+      <view class="assets-badges">
+        <view class="badge badge-{{ returnClass }}">
+          <text>累计 {{ displayCumulativeReturn }}</text>
+        </view>
+        <view class="badge badge-blue">
+          <text>净值 {{ displayLatestNav }}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 功能卡片区 -->
+  <view class="content-section">
+    <!-- 快捷操作 -->
+    <view class="section-header">
+      <text class="section-title">快捷操作</text>
+    </view>
+
+    <!-- 骨架屏：快捷操作 -->
+    <view class="action-grid" wx:if="{{ !loaded }}">
+      <view class="action-card" wx:for="{{ [1,2,3,4] }}" wx:key="*this">
+        <view class="skeleton skeleton-icon" style="margin-bottom: 16rpx;"></view>
+        <view class="skeleton skeleton-text" style="width: 100rpx; height: 28rpx; margin-bottom: 6rpx;"></view>
+        <view class="skeleton skeleton-text" style="width: 80rpx; height: 22rpx;"></view>
+      </view>
+    </view>
+
+    <!-- 真实快捷操作 -->
+    <view class="action-grid" wx:if="{{ loaded }}">
+      <view class="action-card action-create" bindtap="goToCreate">
+        <view class="action-icon-bg">
+          <text class="action-icon">➕</text>
+        </view>
+        <view class="action-name">创建组合</view>
+        <view class="action-desc">新建投资组合</view>
+      </view>
+      <view class="action-card action-portfolio" bindtap="goToPortfolios">
+        <view class="action-icon-bg">
+          <text class="action-icon">💼</text>
+        </view>
+        <view class="action-name">我的组合</view>
+        <view class="action-desc">{{ portfolioCount }}个组合</view>
+      </view>
+      <view class="action-card action-import" bindtap="goToImport">
+        <view class="action-icon-bg">
+          <text class="action-icon">📥</text>
+        </view>
+        <view class="action-name">导入数据</view>
+        <view class="action-desc">迁移历史数据</view>
+      </view>
+      <view class="action-card action-export" bindtap="goToExport">
+        <view class="action-icon-bg">
+          <text class="action-icon">📤</text>
+        </view>
+        <view class="action-name">导出数据</view>
+        <view class="action-desc">备份或分享</view>
+      </view>
+    </view>
+
+    <!-- 最近流水 -->
+    <view class="section-header">
+      <text class="section-title">最近流水</text>
+    </view>
+
+    <!-- 骨架屏：流水 -->
+    <view class="recent-list" wx:if="{{ !loaded }}">
+      <view class="recent-item" wx:for="{{ [1,2,3] }}" wx:key="*this">
+        <view class="recent-left">
+          <view class="skeleton skeleton-circle"></view>
+          <view>
+            <view class="skeleton skeleton-text" style="width: 100rpx; height: 28rpx; margin-bottom: 6rpx;"></view>
+            <view class="skeleton skeleton-text" style="width: 80rpx; height: 20rpx;"></view>
+          </view>
+        </view>
+        <view class="skeleton skeleton-text" style="width: 120rpx; height: 28rpx;"></view>
+      </view>
+    </view>
+
+    <!-- 真实流水 -->
+    <view class="recent-list" wx:if="{{ loaded && recentTransactions.length > 0 }}">
+      <transaction-item
+        wx:for="{{ recentTransactions }}"
+        wx:key="_id"
+        item="{{ item }}"
+        bind:tap="onTransactionTap"
+      />
+    </view>
+    <empty-state
+      wx:if="{{ loaded && recentTransactions.length === 0 }}"
+      icon="💡"
+      title="开始记录"
+      description="创建组合后记录第一笔转入"
+      actionText="创建组合"
+      bind:action="goToCreate"
+    />
+  </view>
+</view>

@@ -1,0 +1,26 @@
+<wxs src="../../utils/format.wxs" module="fmt" />
+
+<view class="transaction-item" bindtap="onTap" catchlongpress="onLongPress">
+  <view class="txn-left">
+    <view class="txn-icon {{ fmt.getTypeClass(item.type) }}">
+      {{ fmt.formatTradeIcon(item.type) }}
+    </view>
+    <view class="txn-info">
+      <view class="txn-type">
+        {{ fmt.formatTradeType(item.type) }}
+        <text class="txn-nav" wx:if="{{ item.nav }}">净值 {{ fmt.formatNav(item.nav) }}</text>
+      </view>
+      <view class="txn-note" wx:if="{{ item.note }}">{{ item.note }}</view>
+      <view class="txn-date">{{ item.dateStr }} · 市值 ¥{{ fmt.formatMoney(item.marketValue) }}</view>
+    </view>
+  </view>
+  <view class="txn-right">
+    <view class="txn-amount {{ fmt.getAmountClass(item.type) }}">
+      {{ fmt.getAmountPrefix(item.type) }}¥{{ fmt.formatMoney(item.amount) }}
+    </view>
+    <view class="txn-shares" wx:if="{{ item.sharesChange }}">
+      {{ item.sharesChange > 0 ? '+' : '' }}{{ fmt.formatShares(item.sharesChange) }}份
+    </view>
+    <view class="txn-delete-icon" catchtap="onDelete" hover-class="txn-delete-hover">✕</view>
+  </view>
+</view>

@@ -1,0 +1,6 @@
+<view class="metric-card {{ type === 'up' ? 'card-up' : type === 'down' ? 'card-down' : 'card-neutral' }}">
+  <view class="mc-label">{{ label }}</view>
+  <view class="mc-value {{ type }}">{{ value }}</view>
+  <view class="mc-divider" wx:if="{{ subtitle }}"></view>
+  <view class="mc-subtitle" wx:if="{{ subtitle }}">{{ subtitle }}</view>
+</view>

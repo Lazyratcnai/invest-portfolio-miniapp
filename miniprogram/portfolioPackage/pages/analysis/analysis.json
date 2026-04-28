@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "收益分析",
+  "usingComponents": {
+    "metric-card": "../../components/metric-card/metric-card",
+    "nav-line": "../../components/nav-line/nav-line",
+    "index-picker": "../../components/index-picker/index-picker",
+    "loading": "/components/loading/loading"
+  }
+}

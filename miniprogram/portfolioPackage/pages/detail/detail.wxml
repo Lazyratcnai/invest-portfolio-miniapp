@@ -1,0 +1,176 @@
+<view class="page">
+  <!-- 顶部深色区 -->
+  <view class="hero-section">
+    <view class="hero-header">
+      <view class="back-btn" bindtap="goBack">‹</view>
+      <view class="page-title">{{ portfolio.name || '组合详情' }}</view>
+    </view>
+
+    <!-- 核心指标：总资产 + 最新净值 -->
+    <view class="metrics-top-row">
+      <view class="metric-hero">
+        <view class="metric-label">总资产</view>
+        <view class="metric-value">{{ displayTotalAssets }}</view>
+      </view>
+      <view class="metric-hero">
+        <view class="metric-label">最新净值</view>
+        <view class="metric-value nav">{{ displayTotalShares }}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 内容区 -->
+  <view class="content-section">
+
+    <!-- 指标卡片网格 -->
+    <view class="metric-grid">
+      <metric-card
+        label="总投入"
+        value="{{ displayTotalInvest }}"
+        type="neutral"
+      />
+      <metric-card
+        label="总收益"
+        value="{{ displayTotalReturn }}"
+        type="{{ portfolio.totalReturn >= 0 ? 'up' : 'down' }}"
+      />
+      <metric-card
+        label="累计收益率"
+        value="{{ displayCumulativeReturn }}"
+        type="{{ portfolio.cumulativeReturn >= 0 ? 'up' : 'down' }}"
+        subtitle="{{ portfolio.annualizedReturn !== undefined ? '年化 ' + displayAnnualizedReturn : '' }}"
+      />
+    </view>
+
+    <!-- 净值走势图 -->
+    <view class="section-header">
+      <text class="section-title">净值走势</text>
+    </view>
+    <view class="chart-card">
+      <!-- 时间范围切换 -->
+      <view class="time-range-bar">
+        <view class="range-item {{ timeRange === '1m' ? 'active' : '' }}" bindtap="switchTimeRange" data-range="1m">近1月</view>
+        <view class="range-item {{ timeRange === '3m' ? 'active' : '' }}" bindtap="switchTimeRange" data-range="3m">近3月</view>
+        <view class="range-item {{ timeRange === '1y' ? 'active' : '' }}" bindtap="switchTimeRange" data-range="1y">近1年</view>
+        <view class="range-item {{ timeRange === 'all' ? 'active' : '' }}" bindtap="switchTimeRange" data-range="all">全部</view>
+      </view>
+      <nav-line
+        data="{{ navHistory }}"
+        timeRange="{{ timeRange }}"
+        compareLines="{{ compareLines }}"
+        emptyText="{{ firstTransactionDate ? '该时段暂无数据' : '记入第一笔后查看走势' }}"
+      />
+    </view>
+
+    <!-- 指数对比区 -->
+    <view class="section-header section-mt">
+      <text class="section-title">指数对比</text>
+      <view class="section-action" bindtap="openIndexPicker">
+        <text>{{ displaySelectedIndices || '选择指数' }}</text>
+        <text class="action-arrow">›</text>
+      </view>
+    </view>
+
+    <view class="index-card">
+      <!-- 对比数据 -->
+      <view class="compare-grid" wx:if="{{ compareData }}">
+        <view class="compare-item">
+          <view class="compare-label">组合</view>
+          <view class="compare-value {{ compareData.portfolioReturn >= 0 ? 'up' : 'down' }}">
+            {{ compareData.portfolioReturnDisplay }}
+          </view>
+        </view>
+        <view class="compare-divider" wx:for="{{ compareData.indexReturns }}" wx:key="ts_code"></view>
+        <view class="compare-item" wx:for="{{ compareData.indexReturns }}" wx:key="ts_code">
+          <view class="compare-label">{{ item.name }}</view>
+          <view class="compare-value {{ item.return_pct >= 0 ? 'up' : 'down' }}">
+            {{ item.return_display }}
+          </view>
+        </view>
+      </view>
+
+      <view class="compare-empty" wx:if="{{ !compareData && !indexLoading }}">
+        <text wx:if="{{ !firstTransactionDate }}">记入第一笔后自动计算</text>
+        <text wx:else>点击上方选择对比指数</text>
+      </view>
+      <view class="compare-loading" wx:if="{{ indexLoading }}">
+        <text>计算中...</text>
+      </view>
+      <view class="compare-range" wx:if="{{ compareData }}">
+        <text>{{ compareData.startDateStr }} ~ {{ compareData.endDateStr }}</text>
+      </view>
+    </view>
+
+    <!-- 收益分析入口 -->
+    <view class="analysis-entry" bindtap="goToAnalysis">
+      <view class="analysis-icon">📈</view>
+      <view class="analysis-info">
+        <view class="analysis-title">收益分析</view>
+        <view class="analysis-desc">深度分析收益指标、回撤与夏普</view>
+      </view>
+      <view class="analysis-btn">查看</view>
+    </view>
+
+    <!-- 持仓快照入口 -->
+    <view class="section-header section-mt">
+      <text class="section-title">持仓快照</text>
+      <view class="section-action" bindtap="goToHoldingList">
+        <text>历史</text>
+        <text class="action-arrow">›</text>
+      </view>
+    </view>
+    <view class="snapshot-entry" bindtap="goToHolding">
+      <view class="snapshot-icon">📸</view>
+      <view class="snapshot-info">
+        <view class="snapshot-title">拍照持仓</view>
+        <view class="snapshot-desc">记录当前持仓明细，自动更新净值</view>
+      </view>
+      <view class="snapshot-btn">去录入</view>
+    </view>
+
+    <!-- 流水记录 -->
+    <view class="section-header section-mt">
+      <text class="section-title">资金流水</text>
+      <text class="section-count">{{ transactions.length }}笔</text>
+    </view>
+
+    <empty-state
+      wx:if="{{ transactions.length === 0 }}"
+      icon="📝"
+      title="暂无流水记录"
+      description="点击底部按钮记一笔"
+    />
+
+    <view class="transaction-list" wx:if="{{ transactions.length > 0 }}">
+      <transaction-item
+        wx:for="{{ transactions }}"
+        wx:key="_id"
+        item="{{ item }}"
+        bind:itemDelete="onDeleteTransaction"
+      />
+    </view>
+  </view>
+
+  <!-- 指数选择弹窗 -->
+  <index-picker
+    visible="{{ showIndexPicker }}"
+    list="{{ indexList }}"
+    selected="{{ selectedIndices }}"
+    maxSelect="{{ 3 }}"
+    bind:confirm="onIndexPickerConfirm"
+    bind:cancel="onIndexPickerCancel"
+  />
+
+  <!-- 底部操作栏 -->
+  <view class="bottom-bar">
+    <view class="bottom-btn btn-trade" bindtap="goToTrade" data-type="valuation">
+      <text>记一笔</text>
+    </view>
+    <view class="bottom-btn btn-holding" bindtap="goToHolding">
+      <text>拍照持仓</text>
+    </view>
+    <view class="bottom-btn btn-delete" bindtap="deletePortfolio">
+      <text>删除</text>
+    </view>
+  </view>
+</view>

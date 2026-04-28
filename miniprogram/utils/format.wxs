@@ -1,0 +1,137 @@
+/**
+ * WXS 模板格式化函数
+ * 解决 WXML 中 .toFixed() 兼容性问题
+ * WXS 语法子集：不支持 ES6、不支持正则反向引用
+ */
+
+/**
+ * 格式化金额（千分位）
+ * @param {*} value - 金额数值
+ * @param {number} decimals - 小数位数，默认2
+ * @returns {string}
+ */
+function formatMoney(value, decimals) {
+  decimals = decimals || 0
+  if (value === null || value === undefined) return '0'
+  var num = parseFloat(value)
+  if (isNaN(num)) return '0.00'
+  var fixed = num.toFixed(decimals)
+  // 千分位（WXS 不支持正则反向引用，手动实现）
+  var parts = fixed.split('.')
+  var intPart = parts[0]
+  var result = ''
+  var count = 0
+  for (var i = intPart.length - 1; i >= 0; i--) {
+    if (count > 0 && count % 3 === 0) result = ',' + result
+    result = intPart[i] + result
+    count++
+  }
+  // 无小数时返回整数
+  if (decimals === 0) {
+    return result
+  }
+  return result + (parts[1] ? '.' + parts[1] : '')
+}
+
+/**
+ * 格式化金额带 ¥ 符号
+ */
+function formatMoneyCNY(value) {
+  if (value === null || value === undefined) return '¥0'
+  return '¥' + formatMoney(value, 0)
+}
+
+/**
+ * 格式化百分比
+ * @param {*} value - 百分比数值（如 12.34 表示 12.34%）
+ * @returns {string}
+ */
+function formatPercent(value) {
+  if (value === null || value === undefined) return '0.00%'
+  var num = parseFloat(value)
+  if (isNaN(num)) return '0.00%'
+  var sign = num > 0 ? '+' : ''
+  return sign + num.toFixed(2) + '%'
+}
+
+/**
+ * 格式化净值（4位小数）
+ */
+function formatNav(value) {
+  if (value === null || value === undefined) return '1.0000'
+  return parseFloat(value).toFixed(4)
+}
+
+/**
+ * 格式化份额（4位小数）
+ */
+function formatShares(value) {
+  if (value === null || value === undefined) return '0.0000'
+  return parseFloat(value).toFixed(4)
+}
+
+/**
+ * 获取盈亏样式类
+ */
+function getProfitClass(value) {
+  if (value > 0) return 'up'
+  if (value < 0) return 'down'
+  return 'neutral'
+}
+
+/**
+ * 格式化交易类型标签
+ */
+function formatTradeType(type) {
+  var map = { deposit: '转入', withdrawal: '转出', valuation: '市值' }
+  return map[type] || type
+}
+
+/**
+ * 格式化交易类型图标
+ */
+function formatTradeIcon(type) {
+  var map = { deposit: '↑', withdrawal: '↓', valuation: '●' }
+  return map[type] || '●'
+}
+
+/**
+ * 获取交易类型样式类
+ */
+function getTypeClass(type) {
+  if (type === 'deposit') return 'icon-up'
+  if (type === 'withdrawal') return 'icon-down'
+  return 'icon-neutral'
+}
+
+/**
+ * 获取金额样式类
+ */
+function getAmountClass(type) {
+  if (type === 'deposit') return 'amount-up'
+  if (type === 'withdrawal') return 'amount-down'
+  return 'amount-neutral'
+}
+
+/**
+ * 获取金额前缀
+ */
+function getAmountPrefix(type) {
+  if (type === 'deposit') return '+'
+  if (type === 'withdrawal') return '-'
+  return ''
+}
+
+module.exports = {
+  formatMoney: formatMoney,
+  formatMoneyCNY: formatMoneyCNY,
+  formatPercent: formatPercent,
+  formatNav: formatNav,
+  formatShares: formatShares,
+  getProfitClass: getProfitClass,
+  formatTradeType: formatTradeType,
+  formatTradeIcon: formatTradeIcon,
+  getTypeClass: getTypeClass,
+  getAmountClass: getAmountClass,
+  getAmountPrefix: getAmountPrefix,
+}

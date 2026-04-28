@@ -1,0 +1,7 @@
+{
+  "name": "index",
+  "version": "1.0.0",
+  "description": "指数数据云函数 - 获取指数行情和收益率",
+  "main": "index.js",
+  "dependencies": {}
+}

@@ -1,0 +1,48 @@
+.metric-card {
+  background: #FFFFFF;
+  border-radius: 20rpx;
+  padding: 24rpx 20rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.04);
+  transition: transform 0.15s;
+}
+
+.metric-card:active {
+  transform: scale(0.97);
+}
+
+/* 类型高亮条 */
+.metric-card.card-up { border-top: 4rpx solid #FF6B6B; }
+.metric-card.card-down { border-top: 4rpx solid #5EEA9E; }
+.metric-card.card-neutral { border-top: 4rpx solid #00A3FF; }
+
+.mc-label {
+  font-size: 22rpx;
+  color: #A8ABB3;
+  margin-bottom: 8rpx;
+}
+
+.mc-value {
+  font-size: 34rpx;
+  font-weight: 800;
+  color: #1A1A2E;
+  letter-spacing: -0.5rpx;
+}
+
+.mc-value.up { color: #FF6B6B; }
+.mc-value.down { color: #5EEA9E; }
+.mc-value.neutral { color: #00A3FF; }
+
+.mc-divider {
+  width: 40rpx;
+  height: 1rpx;
+  background: #E8E9EB;
+  margin: 10rpx 0;
+}
+
+.mc-subtitle {
+  font-size: 20rpx;
+  color: #C0C2C8;
+}

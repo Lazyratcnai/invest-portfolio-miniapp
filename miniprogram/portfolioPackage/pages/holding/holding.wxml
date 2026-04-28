@@ -1,0 +1,102 @@
+<view class="page">
+  <!-- 顶部 -->
+  <view class="hero-section">
+    <view class="hero-header">
+      <view class="back-btn" bindtap="goBack">‹</view>
+      <view class="page-title">拍照持仓</view>
+    </view>
+  </view>
+
+  <view class="form-section">
+    <!-- 日期 -->
+    <view class="form-row">
+      <view class="form-label">快照日期</view>
+      <picker mode="date" value="{{ date }}" bindchange="onDateChange">
+        <view class="form-value">{{ date }}</view>
+      </picker>
+    </view>
+
+    <!-- 添加股票按钮 -->
+    <view class="add-stock-btn" bindtap="openSearchPanel">
+      <text class="add-icon">+</text>
+      <text>添加股票</text>
+    </view>
+
+    <!-- 已选股票列表 -->
+    <view class="stock-list" wx:if="{{ selectedStocks.length > 0 }}">
+      <view class="stock-item" wx:for="{{ selectedStocks }}" wx:key="stockCode">
+        <view class="stock-header">
+          <view class="stock-name">{{ item.stockName }}</view>
+          <view class="stock-code">{{ item.stockCode }}</view>
+          <view class="stock-remove" bindtap="removeStock" data-index="{{ index }}">删除</view>
+        </view>
+        <view class="stock-inputs">
+          <view class="input-group">
+            <text class="input-label">当前价</text>
+            <input class="input-field" type="digit" placeholder="0.00" value="{{ item.currentPrice > 0 ? item.currentPrice : '' }}" bindinput="onPriceInput" data-index="{{ index }}" />
+          </view>
+          <view class="input-group">
+            <text class="input-label">股数</text>
+            <input class="input-field" type="digit" placeholder="0" value="{{ item.shares > 0 ? item.shares : '' }}" bindinput="onSharesInput" data-index="{{ index }}" />
+          </view>
+        </view>
+        <view class="stock-summary">
+          <text>市值 ¥{{ item.marketValue.toFixed(0) }}</text>
+          <text class="stock-weight">占比 {{ item.weight }}%</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 总市值 -->
+    <view class="total-bar" wx:if="{{ selectedStocks.length > 0 }}">
+      <text class="total-label">快照总市值</text>
+      <text class="total-value">¥{{ totalMarketValue.toFixed(0) }}</text>
+    </view>
+
+    <!-- 提交 -->
+    <view class="submit-btn" bindtap="submit">保存快照并更新净值</view>
+  </view>
+
+  <!-- 搜索弹窗 -->
+  <view class="picker-mask" wx:if="{{ showSearchPanel }}" bindtap="closeSearchPanel"></view>
+  <view class="picker-panel" wx:if="{{ showSearchPanel }}">
+    <view class="picker-header">
+      <text class="picker-title">选择股票</text>
+      <text class="picker-done" bindtap="closeSearchPanel">完成</text>
+    </view>
+
+    <view class="search-box">
+      <input class="search-input" type="text" placeholder="输入代码或名称搜索" value="{{ searchKeyword }}" bindinput="onSearchInput" />
+    </view>
+
+    <!-- 搜索结果 -->
+    <view class="stock-result-list" wx:if="{{ searchResults.length > 0 }}">
+      <view class="result-item" wx:for="{{ searchResults }}" wx:key="code" bindtap="selectStock" data-code="{{ item.code }}" data-name="{{ item.name }}" data-market="{{ item.market }}">
+        <view class="result-name">{{ item.name }}</view>
+        <view class="result-code">{{ item.code }} · {{ item.market }}</view>
+      </view>
+    </view>
+
+    <!-- 常用股 -->
+    <view wx:if="{{ favoriteStocks.length > 0 && searchResults.length === 0 }}">
+      <view class="picker-section-title">常用股</view>
+      <view class="stock-result-list">
+        <view class="result-item" wx:for="{{ favoriteStocks }}" wx:key="code" bindtap="selectStock" data-code="{{ item.code }}" data-name="{{ item.name }}" data-market="{{ item.market }}">
+          <view class="result-name">{{ item.name }}</view>
+          <view class="result-code">{{ item.code }} · {{ item.market }}</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 热门股 -->
+    <view wx:if="{{ searchResults.length === 0 }}">
+      <view class="picker-section-title">热门股</view>
+      <view class="stock-result-list">
+        <view class="result-item" wx:for="{{ hotStocks }}" wx:key="code" bindtap="selectStock" data-code="{{ item.code }}" data-name="{{ item.name }}" data-market="{{ item.market }}">
+          <view class="result-name">{{ item.name }}</view>
+          <view class="result-code">{{ item.code }} · {{ item.market }}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

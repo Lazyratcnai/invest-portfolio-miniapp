@@ -1,0 +1,38 @@
+<view class="nav-line-wrap">
+  <!-- Canvas 2D 绘图区 -->
+  <canvas
+    type="2d"
+    id="navChart"
+    class="nav-chart-canvas"
+    bindtouchstart="onTouchStart"
+    bindtouchmove="onTouchMove"
+    bindtouchend="onTouchEnd"
+  ></canvas>
+
+  <!-- 图例 -->
+  <view class="chart-legend" wx:if="{{ legendItems.length > 1 }}">
+    <view class="legend-item" wx:for="{{ legendItems }}" wx:key="name">
+      <view class="legend-dot" style="background: {{ item.color }}"></view>
+      <text class="legend-text">{{ item.name }}</text>
+    </view>
+  </view>
+
+  <!-- 十字光标提示 -->
+  <view class="crosshair-tooltip" wx:if="{{ tooltip.visible }}" style="left: {{ tooltip.x }}px; top: {{ tooltip.y }}px;">
+    <view class="tooltip-date">{{ tooltip.date }}</view>
+    <view class="tooltip-main">
+      <view class="legend-dot" style="background: #00C9A7"></view>
+      <text>组合 {{ tooltip.nav }}</text>
+    </view>
+    <view class="tooltip-compare" wx:for="{{ tooltip.compareValues }}" wx:key="name">
+      <view class="legend-dot" style="background: {{ item.color }}"></view>
+      <text>{{ item.name }} {{ item.value }}</text>
+    </view>
+    <view class="tooltip-mv" wx:if="{{ tooltip.marketValue }}">市值 ¥{{ tooltip.marketValue }}</view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="chart-empty" wx:if="{{ empty }}">
+    <text>{{ emptyText || '暂无净值数据' }}</text>
+  </view>
+</view>

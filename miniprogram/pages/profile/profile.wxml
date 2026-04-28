@@ -1,0 +1,100 @@
+<view class="page">
+  <!-- 顶部用户区 -->
+  <view class="hero-section">
+    <view class="user-card">
+      <view class="avatar-wrap">
+        <text class="avatar-emoji">👤</text>
+      </view>
+      <view class="user-info">
+        <text class="nickname">投资管家用户</text>
+        <text class="user-desc">基金净值法投资组合追踪</text>
+      </view>
+    </view>
+
+    <!-- 数据概览 -->
+    <view class="stats-row">
+      <view class="stats-item clickable" bindtap="goToPortfolio">
+        <text class="stats-num">{{ portfolioCount }}</text>
+        <text class="stats-label">投资组合</text>
+      </view>
+      <view class="stats-divider"></view>
+      <view class="stats-item">
+        <text class="stats-num">{{ snapshotCount }}</text>
+        <text class="stats-label">持仓快照</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 数据管理 -->
+  <view class="content">
+    <text class="section-title">数据管理</text>
+    <view class="menu-card">
+      <view class="menu-item" bindtap="goToImport">
+        <view class="menu-icon-wrap" style="background: linear-gradient(135deg, #E8FDF7, #D0F5EA);">
+          <text class="menu-icon">📥</text>
+        </view>
+        <view class="menu-text-wrap">
+          <text class="menu-name">数据导入</text>
+          <text class="menu-desc">JSON / CSV / Excel</text>
+        </view>
+        <text class="menu-arrow">›</text>
+      </view>
+
+      <view class="menu-item" bindtap="goToExport">
+        <view class="menu-icon-wrap" style="background: linear-gradient(135deg, #F0EEFF, #E3E1FD);">
+          <text class="menu-icon">📤</text>
+        </view>
+        <view class="menu-text-wrap">
+          <text class="menu-name">数据导出</text>
+          <text class="menu-desc">JSON / CSV / Excel</text>
+        </view>
+        <text class="menu-arrow">›</text>
+      </view>
+    </view>
+
+    <!-- 其他 -->
+    <text class="section-title">更多</text>
+    <view class="menu-card">
+      <view class="menu-item" bindtap="goToSettings">
+        <view class="menu-icon-wrap" style="background: linear-gradient(135deg, #F5F6FA, #E8E9F0);">
+          <text class="menu-icon">⚙️</text>
+        </view>
+        <view class="menu-text-wrap">
+          <text class="menu-name">账户设置</text>
+        </view>
+        <text class="menu-arrow">›</text>
+      </view>
+
+      <view class="menu-item" bindtap="goToHelp">
+        <view class="menu-icon-wrap" style="background: linear-gradient(135deg, #FFF9E8, #FFF3D0);">
+          <text class="menu-icon">💡</text>
+        </view>
+        <view class="menu-text-wrap">
+          <text class="menu-name">帮助与反馈</text>
+        </view>
+        <text class="menu-arrow">›</text>
+      </view>
+
+      <view class="menu-item" bindtap="goToAbout">
+        <view class="menu-icon-wrap" style="background: linear-gradient(135deg, #FFF0F5, #FFE0E8);">
+          <text class="menu-icon">ℹ️</text>
+        </view>
+        <view class="menu-text-wrap">
+          <text class="menu-name">关于投资管家</text>
+          <text class="menu-desc">v{{ version }}</text>
+        </view>
+        <text class="menu-arrow">›</text>
+      </view>
+
+      <view class="menu-item" bindtap="goToPrivacy">
+        <view class="menu-icon-wrap" style="background: linear-gradient(135deg, #E8F4FF, #D0E8FF);">
+          <text class="menu-icon">🔒</text>
+        </view>
+        <view class="menu-text-wrap">
+          <text class="menu-name">隐私政策</text>
+        </view>
+        <text class="menu-arrow">›</text>
+      </view>
+    </view>
+  </view>
+</view>

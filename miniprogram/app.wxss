@@ -1,0 +1,87 @@
+/**
+ * 全局公共样式
+ * 颜色系统、通用组件样式、卡片样式
+ */
+
+/* ===== 颜色系统 ===== */
+.color-up { color: #FF6B6B; }
+.color-down { color: #5EEA9E; }
+.color-neutral { color: #00A3FF; }
+
+.bg-up { background: rgba(255,107,107,0.12); }
+.bg-down { background: rgba(94,234,158,0.12); }
+.bg-neutral { background: rgba(0,163,255,0.12); }
+
+/* 品牌色 */
+.color-brand { color: #00C9A7; }
+.bg-brand { background: #00C9A7; }
+
+/* 文字色 */
+.color-title { color: #1A1A2E; }
+.color-desc { color: #A8ABB3; }
+.color-muted { color: #C0C2C8; }
+
+/* ===== 通用卡片 ===== */
+.card {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 28rpx;
+  margin: 0 28rpx 20rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.04);
+}
+
+.card-flat {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 28rpx;
+  margin: 0 28rpx 20rpx;
+}
+
+/* ===== 通用间距 ===== */
+.section-mt { margin-top: 48rpx; }
+.section-title {
+  display: block;
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #A8ABB3;
+  margin: 32rpx 28rpx 16rpx;
+  text-transform: uppercase;
+  letter-spacing: 2rpx;
+}
+
+/* ===== 通用按钮 ===== */
+.btn-primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 88rpx;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(135deg, #00C9A7, #00A3FF);
+}
+
+.btn-primary-plain {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 88rpx;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #00C9A7;
+  background: rgba(0,201,167,0.08);
+  border: 2rpx solid rgba(0,201,167,0.3);
+}
+
+/* ===== 通用页面背景 ===== */
+page {
+  background: #F7F8FA;
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif;
+}
+
+/* ===== 安全区域底部间距 ===== */
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}

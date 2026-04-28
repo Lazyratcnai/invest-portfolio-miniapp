@@ -1,0 +1,10 @@
+{
+  "name": "invest-portfolio-miniapp",
+  "version": "1.0.0",
+  "description": "投资组合管理小程序 - 类且慢，支持数据导入导出",
+  "dependencies": {
+    "mobx-miniprogram": "^4.13.0",
+    "mobx-miniprogram-bindings": "^2.1.0",
+    "papaparse": "^5.4.0"
+  }
+}

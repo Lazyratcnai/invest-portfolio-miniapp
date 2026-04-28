@@ -1,0 +1,32 @@
+<!-- 遮罩 -->
+<view class="ip-mask" wx:if="{{ visible }}" bindtap="onCancel"></view>
+
+<!-- 底部弹出面板 -->
+<view class="ip-panel {{ visible ? 'ip-show' : '' }}" wx:if="{{ visible }}">
+  <view class="ip-header">
+    <text class="ip-clear" bindtap="onClearAll" wx:if="{{ innerSelected.length > 0 }}">清空</text>
+    <text class="ip-title" wx:else>选择对比指数（最多{{ maxSelect }}个）</text>
+    <text class="ip-done" bindtap="onConfirm">完成</text>
+  </view>
+
+  <view class="ip-selected-tags" wx:if="{{ innerSelected.length > 0 }}">
+    <view class="ip-tag" wx:for="{{ innerSelected }}" wx:key="ts_code">
+      <text>{{ item.name }}</text>
+      <text class="ip-tag-remove" catchtap="onRemoveSelected" data-code="{{ item.ts_code }}">✕</text>
+    </view>
+  </view>
+
+  <view class="ip-list">
+    <view
+      class="ip-item {{ item.checked ? 'ip-selected' : '' }}"
+      wx:for="{{ displayList }}"
+      wx:key="ts_code"
+      bindtap="onToggle"
+      data-code="{{ item.ts_code }}"
+    >
+      <text class="ip-name">{{ item.name }}</text>
+      <text class="ip-code">{{ item.ts_code }}</text>
+      <text class="ip-check" wx:if="{{ item.checked }}">✓</text>
+    </view>
+  </view>
+</view>

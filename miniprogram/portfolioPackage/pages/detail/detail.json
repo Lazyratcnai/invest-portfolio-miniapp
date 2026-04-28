@@ -1,0 +1,10 @@
+{
+  "navigationBarTitleText": "组合详情",
+  "usingComponents": {
+    "metric-card": "../../components/metric-card/metric-card",
+    "index-picker": "../../components/index-picker/index-picker",
+    "nav-line": "../../components/nav-line/nav-line",
+    "empty-state": "../../../components/empty-state/empty-state",
+    "transaction-item": "../../../components/transaction-item/transaction-item"
+  }
+}

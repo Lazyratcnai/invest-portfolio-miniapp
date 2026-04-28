@@ -1,0 +1,110 @@
+<view class="page">
+  <view class="hero-section">
+    <view class="hero-header">
+      <view class="back-btn" bindtap="goBack">‹</view>
+      <view class="page-title">数据导入</view>
+    </view>
+  </view>
+
+  <view class="content">
+    <!-- Step 1: 选择文件 -->
+    <view wx:if="{{ step === 1 }}">
+      <view class="card upload-card" bindtap="chooseFile">
+        <text class="upload-icon">📁</text>
+        <text class="upload-text">选择文件</text>
+        <text class="upload-hint">支持 JSON / CSV / Excel</text>
+      </view>
+      <view class="hint-text">
+        Excel格式要求：日期,金额,权益（金额正=转入，负=转出，0=仅更新市值）
+      </view>
+    </view>
+
+    <!-- Step 2: 列映射 -->
+    <view wx:if="{{ step === 2 }}">
+      <view class="card">
+        <view class="card-title">列映射</view>
+        <view class="mapping-row">
+          <text class="mapping-label">日期列</text>
+          <picker mode="selector" range="['第1列','第2列','第3列','第4列','第5列']" value="{{ mapping.date - 1 }}" bindchange="onMappingChange" data-field="date">
+            <view class="mapping-value">第{{ mapping.date }}列</view>
+          </picker>
+        </view>
+        <view class="mapping-row">
+          <text class="mapping-label">金额列</text>
+          <picker mode="selector" range="['第1列','第2列','第3列','第4列','第5列']" value="{{ mapping.amount - 1 }}" bindchange="onMappingChange" data-field="amount">
+            <view class="mapping-value">第{{ mapping.amount }}列</view>
+          </picker>
+        </view>
+        <view class="mapping-row">
+          <text class="mapping-label">权益列</text>
+          <picker mode="selector" range="['第1列','第2列','第3列','第4列','第5列']" value="{{ mapping.marketValue - 1 }}" bindchange="onMappingChange" data-field="marketValue">
+            <view class="mapping-value">第{{ mapping.marketValue }}列</view>
+          </picker>
+        </view>
+      </view>
+
+      <view class="card" wx:if="{{ previewRows.length > 0 }}">
+        <view class="card-title">数据预览</view>
+        <view class="preview-row header">
+          <text class="preview-cell">日期</text>
+          <text class="preview-cell">金额</text>
+          <text class="preview-cell">权益</text>
+        </view>
+        <view class="preview-row" wx:for="{{ previewRows }}" wx:key="index">
+          <text class="preview-cell">{{ item.date }}</text>
+          <text class="preview-cell">{{ item.amount }}</text>
+          <text class="preview-cell">{{ item.marketValue }}</text>
+        </view>
+      </view>
+
+      <view class="btn-primary" bindtap="goToStep3">下一步</view>
+    </view>
+
+    <!-- Step 3: 确认导入 -->
+    <view wx:if="{{ step === 3 }}">
+      <view class="card">
+        <view class="card-title">目标组合</view>
+        <picker mode="selector" range="{{ portfolios }}" range-key="name" value="{{ selectedPortfolioIndex }}" bindchange="onPortfolioChange">
+          <view class="picker-value">{{ portfolios[selectedPortfolioIndex].name }}</view>
+        </picker>
+      </view>
+
+      <view class="card">
+        <view class="card-title">导入模式</view>
+        <radio-group bindchange="onModeChange">
+          <label class="radio-item">
+            <radio value="merge" checked="{{ mode === 'merge' }}" /> 合并（追加到现有数据）
+          </label>
+          <label class="radio-item">
+            <radio value="overwrite" checked="{{ mode === 'overwrite' }}" /> 覆盖（替换现有数据）
+          </label>
+        </radio-group>
+      </view>
+
+      <view class="warning-text" wx:if="{{ mode === 'overwrite' }}">
+        ⚠️ 覆盖模式将删除该组合所有现有流水，请谨慎操作！
+      </view>
+
+      <view class="btn-primary" bindtap="executeImport" loading="{{ importing }}">确认导入</view>
+    </view>
+
+    <!-- Step 4: 导入结果 -->
+    <view wx:if="{{ step === 4 }}">
+      <view class="card result-card">
+        <text class="result-icon">✅</text>
+        <text class="result-title">导入完成</text>
+        <view class="result-stats">
+          <view class="result-stat">
+            <text class="result-num success">{{ importResult.imported }}</text>
+            <text class="result-label">成功</text>
+          </view>
+          <view class="result-stat" wx:if="{{ importResult.failed > 0 }}">
+            <text class="result-num error">{{ importResult.failed }}</text>
+            <text class="result-label">失败</text>
+          </view>
+        </view>
+      </view>
+      <view class="btn-primary" bindtap="goBackHome">返回首页</view>
+    </view>
+  </view>
+</view>

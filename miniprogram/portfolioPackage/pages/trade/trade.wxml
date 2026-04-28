@@ -1,0 +1,90 @@
+<view class="page">
+  <!-- 顶部 -->
+  <view class="hero-section">
+    <view class="hero-header">
+      <view class="back-btn" bindtap="goBack">‹</view>
+      <view class="page-title">记一笔</view>
+    </view>
+
+    <!-- 三Tab -->
+    <view class="type-tabs">
+      <view class="tab-item {{ tradeType === 'deposit' ? 'active deposit' : '' }}" bindtap="switchType" data-type="deposit">
+        转入
+      </view>
+      <view class="tab-item {{ tradeType === 'withdrawal' ? 'active withdrawal' : '' }}" bindtap="switchType" data-type="withdrawal">
+        转出
+      </view>
+      <view class="tab-item {{ tradeType === 'valuation' ? 'active valuation' : '' }}" bindtap="switchType" data-type="valuation">
+        市值
+      </view>
+    </view>
+  </view>
+
+  <!-- 表单区 -->
+  <view class="form-section">
+    <!-- 金额（转入/转出时显示） -->
+    <view class="amount-card" wx:if="{{ tradeType !== 'valuation' }}">
+      <view class="amount-label">{{ tradeType === 'deposit' ? '转入金额' : '转出金额' }}</view>
+      <view class="amount-input-row">
+        <text class="amount-prefix">¥</text>
+        <input
+          class="amount-input"
+          type="digit"
+          placeholder="0.00"
+          placeholder-class="amount-placeholder"
+          value="{{ amount }}"
+          bindinput="onAmountInput"
+          bindblur="onAmountBlur"
+        />
+      </view>
+    </view>
+
+    <!-- 当前市值 -->
+    <view class="form-row">
+      <view class="form-label">{{ tradeType === 'valuation' ? '当前市值' : '当前市值（可改）' }}</view>
+      <view class="form-input-wrap">
+        <text class="form-prefix">¥</text>
+        <input
+          class="form-input"
+          type="digit"
+          placeholder="0.00"
+          value="{{ marketValue }}"
+          bindinput="onMarketValueInput"
+          bindblur="onMarketValueBlur"
+        />
+      </view>
+    </view>
+
+    <!-- 日期 -->
+    <view class="form-row">
+      <view class="form-label">日期</view>
+      <picker mode="date" value="{{ date }}" bindchange="onDateChange">
+        <view class="form-value">{{ date }}</view>
+      </picker>
+    </view>
+
+    <!-- 备注 -->
+    <view class="form-row">
+      <view class="form-label">备注</view>
+      <input
+        class="form-input"
+        type="text"
+        placeholder="选填"
+        value="{{ note }}"
+        bindinput="onNoteInput"
+      />
+    </view>
+
+    <!-- 提示 -->
+    <view class="form-hint" wx:if="{{ tradeType !== 'valuation' }}">
+      默认市值 = 上次市值 {{ tradeType === 'deposit' ? '+' : '-' }} 金额，可手动修改
+    </view>
+
+    <!-- 提交按钮 -->
+    <view class="submit-btn {{ tradeType }}" bindtap="submit">
+      {{ tradeType === 'deposit' ? '确认转入' : tradeType === 'withdrawal' ? '确认转出' : '更新市值' }}
+    </view>
+
+    <view class="submit-error" wx:if="{{ errorMsg }}">{{ errorMsg }}</view>
+  </view>
+</view>

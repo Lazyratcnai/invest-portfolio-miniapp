@@ -1,0 +1,28 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "module": "CommonJS",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "moduleResolution": "node",
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["miniprogram/*"],
+      "@components/*": ["miniprogram/components/*"],
+      "@store/*": ["miniprogram/store/*"],
+      "@services/*": ["miniprogram/services/*"],
+      "@utils/*": ["miniprogram/utils/*"]
+    },
+    "typeRoots": ["./node_modules/@types"],
+    "types": ["miniprogram-api-typings"]
+  },
+  "include": [
+    "miniprogram/**/*.ts",
+    "cloudfunctions/**/*.ts"
+  ],
+  "exclude": [
+    "node_modules"
+  ]
+}
